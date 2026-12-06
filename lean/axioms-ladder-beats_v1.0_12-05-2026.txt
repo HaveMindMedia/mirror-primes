@@ -1,0 +1,5 @@
+'LadderBeats.radix_phi6_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderBeats.radix_prime_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderBeats.dvd_W_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderBeats.five_mod_six_beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderBeats.pulse_never_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

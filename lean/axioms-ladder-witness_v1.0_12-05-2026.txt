@@ -1,0 +1,5 @@
+'LadderWitness.beats_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderWitness.no_dvd_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderWitness.nineteen_beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderWitness.sixtyone_beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderWitness.converse_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

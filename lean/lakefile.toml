@@ -1,0 +1,27 @@
+name = "zero_point_ladder"
+version = "1.0.0"
+defaultTargets = ["LadderPrimes", "Cyclotomic6", "LadderBeats", "LadderUnit", "LadderWitness"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "LadderPrimes"
+
+[[lean_lib]]
+name = "Cyclotomic6"
+
+[[lean_lib]]
+name = "LadderBeats"
+
+[[lean_lib]]
+name = "LadderUnit"
+
+[[lean_lib]]
+name = "LadderWitness"
