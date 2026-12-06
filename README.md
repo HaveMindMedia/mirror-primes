@@ -2,6 +2,8 @@
 
 Turaq Rayn-McLean (Jason Weldon Ray)
 
+**DOI: [10.5281/zenodo.24883054](https://doi.org/10.5281/zenodo.24883054)** · published 5 December 2026
+
 ## The object
 
 The **zero-point ladder** is the seeded quadratic recurrence
@@ -76,7 +78,12 @@ one pigeonhole argument. Neither is a source of the ladder's structure.
 
 ## Licence
 
-Paper and proofs: CC BY 4.0. Cite the Zenodo DOI once minted.
+Paper and proofs: CC BY 4.0.
+
+```
+Rayn-McLean, T. (2026). The prime law of the zero-point ladder.
+Zenodo. https://doi.org/10.5281/zenodo.24883054
+```
 
 ## A note on vocabulary
 
