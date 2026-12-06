@@ -2,6 +2,8 @@
 
 Turaq Rayn-McLean (Jason Weldon Ray)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883054.svg)](https://doi.org/10.5281/zenodo.24883054)
+
 **DOI: [10.5281/zenodo.24883054](https://doi.org/10.5281/zenodo.24883054)** · published 5 December 2026
 
 ## The object
