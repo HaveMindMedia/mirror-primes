@@ -136,7 +136,7 @@ $r_k \equiv 1 \pmod 6$.
 
 \section{Which primes divide a term}\label{sec:supply}
 
-The next lemma is the one piece of standard number theory we need. It concerns the polynomial
+The next lemma is the one piece of standard number theory the prime law needs. It concerns the polynomial
 alone and says nothing about the ladder; Corollary~\ref{cor:supply} is where it meets it.
 
 \begin{lemma}\label{lem:cyc}
@@ -221,7 +221,8 @@ include $0$. A direct computation over every prime below $20{,}000$ gives a wors
 at $q = 16831$, which beats with $W_{533} \equiv W_{80}$. The bound $q$ is attained at $q = 2$ and
 $q = 3$, and at no other prime below $20{,}000$.
 
-The same argument gives a finite certificate, which is what Section~\ref{sec:which} uses.
+The autonomy of the recurrence from $k = 1$ also gives a finite certificate, which is what
+Section~\ref{sec:which} uses.
 
 \begin{theorem}[beating certificate]\label{thm:cert}
 Let $q \geq 2$ and let $S \subseteq \mathbb{Z}/q$ be a set with $W_1 \bmod q \in S$, closed under
@@ -303,19 +304,21 @@ results about those objects are Theorems~\ref{thm:phi6}, \ref{thm:unique}, \ref{
 \ref{thm:main}, \ref{thm:decide}, \ref{thm:cert}, \ref{thm:witness} and \ref{thm:perseat},
 Lemmas~\ref{lem:tower}, \ref{lem:engine} and \ref{lem:where}, and the corollaries drawn from them.
 
-Two items of standard number theory are used as tools. The first is Lemma~\ref{lem:cyc}, about the
+Two standard items are used as tools. The first is Lemma~\ref{lem:cyc}, about the
 polynomial $x^2 - x + 1$, proved above from the order of an invertible element of a finite field;
 the proof is given in full rather than cited because the formalization library carries no
 ready-made criterion for $-3$ being a square. The second is the pigeonhole argument in
-Theorem~\ref{thm:decide}. Beyond these, only elementary arithmetic is used: induction, that a
-prime dividing a product divides a factor, and that an integer greater than $1$ has a prime factor.
+Theorem~\ref{thm:decide}. Beyond these, only elementary arithmetic is used, including induction,
+that a prime dividing a product divides a factor, and that an integer greater than $1$ has a prime
+factor.
 
 It is worth stating how little the tools carry. Theorems~\ref{thm:phi6}, \ref{thm:unique},
 \ref{thm:mod6}, \ref{thm:cert}, \ref{thm:witness} and \ref{thm:perseat} use neither tool.
 Lemma~\ref{lem:cyc} enters only at Corollary~\ref{cor:supply}, and through it
 Theorem~\ref{thm:main} and Corollary~\ref{cor:supplyonly}. The pigeonhole argument enters only at
-Theorem~\ref{thm:decide}. Nothing about cyclotomic polynomials is used beyond the name: the proof
-of Lemma~\ref{lem:cyc} needs only the factorisation $(x+1)(x^2-x+1) = x^3+1$.
+Theorem~\ref{thm:decide}. Nothing about cyclotomic polynomials is used beyond the name. The only fact about the polynomial
+that the proof of Lemma~\ref{lem:cyc} uses is the factorisation $(x+1)(x^2-x+1) = x^3+1$; the rest
+of that proof is the order of an invertible element of $\mathbb{F}_p$.
 
 \section{Formalization}\label{sec:formal}
 
@@ -350,9 +353,9 @@ direction of Theorem~\ref{thm:unique}, for arbitrary $i \neq j$, is proved insid
 \texttt{new\_prime\_each\_seat}; \texttt{radix\_unique} itself assumes $i < j$.
 
 The infinitude asserted in the second sentence of Corollary~\ref{cor:never} is not formalized as a
-statement about an infinite set. Its formal content is \texttt{LadderUnit.unitOf\_injective}
-together with \texttt{LadderUnit.unitOf\_dvd\_W}: an injective assignment, to each seat, of a prime
-dividing a term of the ladder.
+statement about an infinite set. Its formal content is \texttt{LadderUnit.unitOf\_injective} with
+\texttt{LadderUnit.unitOf\_prime} and \texttt{LadderUnit.unitOf\_dvd\_W}: an injective assignment,
+to each seat, of a prime dividing a term of the ladder.
 
 No file contains an unproved step. The axiom dependencies are the three standard to mathlib,
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};

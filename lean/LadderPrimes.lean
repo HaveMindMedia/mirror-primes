@@ -46,8 +46,8 @@ satisfy one anyway. That polynomial is also the sixth cyclotomic polynomial, but
 the ladder's own arithmetic; the identification is used later, in Cyclotomic6, as a tool.
 
 In `ℕ` subtraction truncates, so the identity `r (k+1) = r k ^ 2 - r k + 1` is stated
-additively as `r (k+1) + r k = r k ^ 2 + 1` in `radix_phi6`, and in the subtractive form the paper
-prints in `radix_phi6'`. -/
+additively as `r (k+1) + r k = r k ^ 2 + 1` in `radix_phi6`, and in the subtractive form in `radix_phi6'`,
+which `ratio_self_generates` aliases and which is the form the paper prints. -/
 
 theorem radix_phi6 (k : ℕ) : r (k + 2) + r (k + 1) = (r (k + 1)) ^ 2 + 1 := by
   unfold r
