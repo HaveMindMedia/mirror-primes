@@ -106,7 +106,10 @@ is used beyond the name: the lemma's proof needs only `(x+1)(x^2-x+1) = x^3+1`.
 
 # Second paper: a seat form for the Gaussian and Eisenstein Mersenne norms
 
-Published 6 December 2026. `paper/seat-form_v1.0_12-06-2026.pdf`
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888574.svg)](https://doi.org/10.5281/zenodo.24888574)
+
+**DOI: [10.5281/zenodo.24888574](https://doi.org/10.5281/zenodo.24888574)** · published 6 December 2026
+· `paper/seat-form_v1.0_12-06-2026.pdf`
 
 ## Seat form
 
