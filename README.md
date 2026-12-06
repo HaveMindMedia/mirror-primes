@@ -101,3 +101,103 @@ coprimality, the mod-6 lock, the beating certificate, the five witnesses, and on
 The polynomial lemma enters only at the supply corollary and, through it, the prime law. The
 pigeonhole argument enters only at the decidability theorem. Nothing about cyclotomic polynomials
 is used beyond the name: the lemma's proof needs only `(x+1)(x^2-x+1) = x^3+1`.
+
+---
+
+# Second paper: a seat form for the Gaussian and Eisenstein Mersenne norms
+
+Published 6 December 2026. `paper/seat-form_v1.0_12-06-2026.pdf`
+
+## Seat form
+
+A number `N` is in **seat form** with respect to a construction when that construction presents
+`N - 1 = F * C` with every prime divisor of `F` known without search, and `F^2 > N`. The squared
+inequality is the hypothesis of Pocklington's criterion (1914); what seat form adds is that `F` must
+be **delivered by the construction** rather than recovered from `N`. Where `F` is a power of two the
+deciding test is **Proth's (1878)**: one modular exponentiation, no factoring, no chain.
+
+## The result
+
+In `Z[i]` the rational prime 2 is not prime, since `2 = -i(1+i)^2`, so the analogue of a Mersenne
+number is `(1+i)^n - 1`. Writing `m = (n-1)/2` and `w = 2^m`, its norm is
+
+```
+N = 2w^2 - 2w + 1   (n = 1,7 mod 8)        = w^2 + (w-1)^2
+N = 2w^2 + 2w + 1   (n = 3,5 mod 8)        = w^2 + (w+1)^2
+```
+
+a sum of two **consecutive** squares. And at both signs,
+
+```
+N - 1 = 2^(m+1) * (2^m -+ 1)      cofactor odd, so 2^(m+1) is the FULL two-part
+N     < (2^(m+1))^2               so it clears the boundary
+```
+
+**Every Gaussian Mersenne norm is in seat form, for every exponent, at both signs.** Proved in Lean,
+not computed on a range. This places them in the same class as the rational seats `k*2^n + 1`: each
+construction supplies a two-part large enough to certify, and neither was built to.
+
+## The cyclotomic placement
+
+`N + 1 = 2*Phi_6(w)` at the minus sign and `2*Phi_3(w)` at the plus. An identity of that shape is
+available for any doubled monic quadratic, so the algebra is generic. **The target is not: there are
+exactly three monic quadratic cyclotomic polynomials**, since `deg Phi_n = phi(n)` and `phi(n) = 2`
+only at `n = 3, 4, 6`. The construction lands on two of them, which carries a divisor constraint to
+the successor: every odd prime factor of `(N+1)/2` is 3 or `1 mod 6` at the minus sign, 3 or
+`1 mod 3` at the plus. Checked to `n = 59`, no violation.
+
+## And what the Gaussian side cannot give
+
+`2w^2 - 2w + 1` has discriminant `-4`; `Phi_6` has `-3`. Discriminant scales by a square under
+substitution over Q, and `4/3` is not a rational square, so **no substitution connects them**. One
+ring over it does: `(1-omega)^n - 1` in `Z[omega]`, where 3 ramifies, has norm `3z^2 -+ 3z + 1`, which
+**is** in the `Phi_6` class, with the verified witness
+
+```
+3z^2 - 3z + 1 = (2z-1)^2 - (2z-1)z + z^2 = N((2z-1) + z*omega)
+```
+
+## Three-digit faces
+
+`2^m - 1 = y^2 + y + 1` holds, for `m <= 130`, only at `m` in `{1,2,3,5,13}`. So among the Mersenne
+primes with exponent up to 127, exactly `3, 7, 31, 8191` wear a three-digit face, and the feet of
+8191 are 90 and `91 = 7 * 13`. The unbounded form is Ramanujan-Nagell (Nagell 1948) and needs
+class-number-one arithmetic in `Z[(1+sqrt(-7))/2]`; the bounded form above needs none, because the
+witness is forced: if `x*x = n` then `x = floor(sqrt n)`, so each exponent is one computation. There
+is no congruence obstruction to `x^2 + 7 = 2^k` at any of 8, 16, 32, 64, 3, 5, 7, 9, 11, 13, 17, 19,
+23, which is why the unbounded statement needs more than a congruence.
+
+## An exact operation on the seat readings
+
+Complement each digit of a `w`-digit `k` and reverse. Then for every width, the image is `-k mod 9`;
+and it is `+k mod 11` for even width, `9 - k mod 11` for odd. Two-line proofs from the digit sum and
+the alternating sum of `10^w - 1`, and verified exhaustively over every value at every width 1 to 7.
+The map is **not** an endomorphism of the odd residues and does **not** act on
+`(k mod 7, k mod 13, k mod 19)`; it is exact on 9 and 11, and those are not among the three.
+
+## Formalization
+
+`lean/GaussianSeat.lean`, `lean/FaceBridge.lean`, `lean/RamanujanNagellBounded.lean`, against mathlib
+`v4.36.0-rc2`. Every headline theorem has axiom dependency `[propext, Classical.choice, Quot.sound]`
+and nothing else: no `sorryAx`, no project axiom.
+
+The finite check behind the face result was tested for vacuity: removing `k = 15` from its conclusion
+makes the statement false, since `181^2 + 7 = 2^15`, and the proof then fails at exactly that case and
+nowhere else.
+
+## What is excluded
+
+Stated in full in Section 9 of the paper. In short: no parity criterion for `[1 = -1]` (the drafted
+argument is circular, its premise asserting `1 != -1`), no characteristic-two reading of it (the ring
+statement is correct but is about a different object), no ranking of candidates by heuristic density,
+and no claim that any specific large candidate is prime. Two earlier verdicts in this project were
+reached on statistical thresholds and have been retracted; one inverted on correction of its null.
+**No verdict in this paper rests on a statistical threshold.**
+
+## Credit
+
+The seat framing, the requirement that a construction supply its own factored part, the zero-point
+ladder and its `Phi_6` step, and the three-digit face question are the author's. **Proth's criterion
+(1878) is Proth's** and is what decides a seat whose factored part is a power of two. Pocklington's
+criterion (1914) is Pocklington's and is the general form. Ramanujan-Nagell is Nagell's (1948) and is
+used only in the bounded form proved here.
