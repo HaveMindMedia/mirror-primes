@@ -1,0 +1,325 @@
+version: "v0.5"
+
+project:
+  name: "The Mirror Primes Pattern"
+  description: >-
+    A Lean 4 / Mathlib formalization of Turaq Rayn-McLean's method for the primes pattern, stated in his
+    seam long hand (Seams, Hands and the Compound Skew, Zenodo 10.5281/zenodo.24642414). The long hand
+    writes N in k parts as 2k - 1 terms (part, seam, part, ...); each part holds N / k, the leftover sits one
+    member per seam, a seam term is its member's place or 0 for a clean cut, and a clean split is a form
+    whose seams are all 0. Seat i mirrors seat k - i; a form mirrors itself when its filled seams are
+    carried onto themselves, and a split forces a hand when no form mirrors itself. Challenge.lean defines
+    the long hand and its hands; the library also proves the paper's worked examples by evaluation (for
+    example 10 in thirds = 3,4,3,0,3). Compared, leading with the laws of the hands:
+    (A) step_law: for odd N >= 5, with H(N) the number of odd k (3 <= k < N) for which N in k parts forces a
+    hand, H(N) - H(N - 2) = (clean splits of the even seat N - 1) - (clean splits of N), clean splits
+    counted over odd k with 3 <= k < n (at a prime seat N has no clean split, so H never falls there). (B) hand_law: N in
+    k parts forces a hand exactly when k is odd and the leftover is odd. (1) longhand_hand_off: for any two primes p > 3, q = p + 2h, the centre p + h splits
+    clean into halves exactly when the half gap h does not, and into thirds exactly when h does not.
+    (2) longhand_next_prime: q = p + 2h is the next prime exactly when q has no clean split into r parts for
+    any prime block r with r * r <= q, and every odd seat between has a clean split for some such block.
+    (3) longhand_prime: a number N >= 2 with no clean split into k parts (1 < k < N) is a prime, and only
+    then. (4) midpoint_seats_next_prime: the same seating read at the centres: no block sits the centre
+    p + h on the mirror seat -h of the half gap. (5) centre_fixes_half_gap and (6) hop_and_hand_off: the
+    centre's seat fixes the half gap's, and the hop h = 3w + 2s reads the centre. (7) wall_law: a prime
+    block r = 6kr + fr closes the seat 6k + f exactly when k = f fr kr (mod r). (8) walk_names_the_primes
+    and (9) walk_count: the walk, defined as a process run from 2 and 3 alone that reads only the seats, its
+    own blocks and the wall law, names exactly the primes in order; with 2 and 3 it counts every prime.
+  authors:
+    - "Turaq Rayn-McLean"
+  responsible_maintainers:
+    - "Turaq Rayn-McLean"
+  license: "MIT"
+
+sources:
+  - title: "The Mirror Primes Pattern: the seam long hand and its hands, the hand-off, the midpoint and the walk"
+    authors:
+      - "Turaq Rayn-McLean"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The author's own results and notation (the seam long hand, its hands and mirrors, the step law,
+      the hand-off and hop in long hand, the midpoint seating, the walk), first presented with proofs in
+      this formalization. The method that reaches every result is the author's. Credits note for referees:
+      longhand_prime lands on the same fact as Mathlib's Nat.prime_def_lt, reached here by a different
+      route (the long hand).
+    author_endorsement: "participated"
+  - title: "1 x 1 = 2 and 0/0 = 1: A Counting System in Which No Unit Is Lost, with a Fold Notation for Numbers"
+    authors:
+      - "Turaq Rayn-McLean"
+    id: "https://doi.org/10.5281/zenodo.24515599"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The author's preprint series (Zenodo concept DOI; latest version v5.9, 11-27-2026). From v5.4 on it
+      states the wall walk and points to these Lean proofs; this project is their
+      machine-checked form. It also sets out the unit-counting system behind parts of the library.
+    author_endorsement: "participated"
+
+  - title: "Seams, Hands and the Compound Skew"
+    authors:
+      - "Turaq Rayn-McLean"
+    id: "https://doi.org/10.5281/zenodo.24642414"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The author's paper defining the seam long hand (section 1) used in the long-hand statements.
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11Y11"]
+
+status:
+  scope: >-
+    The thirteen compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit and its hands SelfMirror, ForcedHand, handCount, cleanCount stated in full there) are fully proved in Solution.lean from the
+    MirrorPrimesPattern library (25 modules, about 6300 lines), with no sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "step_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "hand_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "longhand_hand_off"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "longhand_next_prime"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "longhand_prime"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "midpoint_seats_next_prime"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "centre_fixes_half_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "hop_and_hand_off"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "walk_names_the_primes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "walk_count"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_law_thirty"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_walk_thirty"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: "The author chose the results, the wall coordinates and the statements, and directed the work."
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents wrote and repaired Lean proofs under the author's direction,
+        checked by lake build and leanprover/comparator (Lean kernel and nanoda).
+  notes: >-
+    AI-assisted with Claude plus manual work by the author. Exact model versions, cost and wall
+    time were not recorded.
+
+fidelity:
+  divergences: >-
+    In the long hand a form is a set S of seams (subsets of 1 .. k - 1) of size N - k (N / k); a seam term is
+    i (N / k) + (filled seams before i) + 1 for a filled seam i, else 0. CleanSplit N k holds exactly when
+    k divides N (LongHand.clean_iff_dvd, proved in the library). SelfMirror N k asks for a form S whose image
+    under i -> k - i is S; handCount and cleanCount count over odd k with 3 <= k < N (resp. < n). The hand-off, centre and hop statements hold for any two primes p > 3 and
+    q = p + 2h (consecutive or not; the hand-off and centre statements also allow h = 0); only
+    longhand_next_prime and midpoint_seats_next_prime are about the next prime. The wall law uses integer coordinates with (r : Int) = 6kr + fr. In
+    the walk's definition a seat's index and facing are (n / 6, +1) when n = 1 (mod 6) and (n / 6 + 1, -1)
+    when n = 5 (mod 6); the walk's list starts at 5 and walk_count adds 2 and 3. Only the standard axioms
+    propext, Classical.choice and Quot.sound are used.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Machine-checked with leanprover/comparator (statement equality, permitted axioms, Lean kernel and
+    nanoda replay). No independent human review before submission. No formal literature search was run.
+
+alignment:
+  statements:
+    - source: "The step law of hands"
+      lean: "step_law"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For odd N >= 5, let H(N) be the number of odd k with 3 <= k < N for which N
+        in k parts has no form that is its own mirror. Then H(N) - H(N - 2) equals the number of odd
+        k with 3 <= k < N - 1 for which N - 1 has a clean split into k parts, minus the number of
+        odd k with 3 <= k < N for which N has one.
+    - source: "The hand law"
+      lean: "hand_law"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: N in k parts (k >= 1) has no form that is its own mirror exactly when k is
+        odd and the leftover N - k (N / k) is odd.
+    - source: "The hand-off, in long hand"
+      lean: "longhand_hand_off"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For any two primes p > 3 and q = p + 2h (consecutive or not): the centre p + h has a clean split into 2
+        parts exactly when the half gap h does not, and a clean split into 3 parts exactly when h
+        does not.
+    - source: "Seating the next prime, in long hand"
+      lean: "longhand_next_prime"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: From a prime p > 3, q = p + 2h is the next prime exactly when q has no clean
+        split into r parts for any prime r with r * r <= q, and every p + 2j with 0 < j < h has a
+        clean split into r parts for some prime r with r * r <= p + 2j.
+    - source: "No equal split is a prime"
+      lean: "longhand_prime"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: N >= 2 is prime exactly when N has no clean split into k parts for any k
+        with 1 < k < N.
+    - source: "Seating at the midpoint"
+      lean: "midpoint_seats_next_prime"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: From a prime p > 3, q = p + 2h is the next prime exactly when no prime r
+        with r * r <= q has the centre p + h equal to -h modulo r, and for every 0 < j < h some
+        prime r with r * r <= p + 2j has the centre p + j equal to -j modulo r.
+    - source: "The centre fixes the half gap"
+      lean: "centre_fixes_half_gap"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For any two primes p > 3 and q = p + 2h (consecutive or not) with centre m = p + h: m = 0 mod 6 gives h odd
+        and not a multiple of 3; m odd and a multiple of 3 gives h even and not a multiple of 3; m
+        even and not a multiple of 3 gives h odd and a multiple of 3; m odd and not a multiple of 3
+        gives h a multiple of 6.
+    - source: "The hop and the hand-off"
+      lean: "hop_and_hand_off"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For any two primes 3 < p < q = p + 2h (consecutive or not), h = 3w + 2s with s in {-1, 0, 1}; w is even
+        exactly when the centre is odd, and s = 0 exactly when the centre is not a multiple of 3.
+    - source: "Wall law"
+      lean: "wall_law"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: A prime r = 6kr + fr (r >= 5, fr = +1 or -1) divides 6k + f exactly when it
+        divides k - f fr kr.
+    - source: "The walk names the primes"
+      lean: "walk_names_the_primes"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: The walk is run from 2 and 3 alone. At each seat it reads the blocks it has
+        already named (r * r <= n); if none closes the seat by the wall law, it names the seat and
+        lays it as a block. Up to any N, the seats it names are exactly the primes from 5 to N, in
+        order.
+    - source: "The walk's count"
+      lean: "walk_count"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For N >= 3, the number of primes up to N is the number of seats the walk
+        names up to N, plus 2 for the primes 2 and 3.
+    - source: "Wall law on walls of thirty"
+      lean: "wall_law_thirty"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: A block r = 30kr + fr divides the seat 30k + f exactly when it divides
+        k - f gr kr, where gr is the inverse of fr modulo r.
+    - source: "The walk on walls of thirty"
+      lean: "wall_walk_thirty"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: A seat n = 30k + f on one of the eight wings (1, 7, 11, 13, 17, 19, 23, 29), with
+        n >= 7, is prime exactly when no prime block r with r * r <= n closes it, that is, has
+        k = -f m (mod r) with m the inverse of 30 modulo r.
+    - source: "Mirror clocks: the digit law"
+      lean: "MirrorClocks.mirror_digit_law"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: The mirror of x in base b is x with its digits read the other way round. In any
+        commutative ring, for any u with u * b = 1, the mirror times b equals b^n times the digits of x
+        read at u, n the digit count. The number reads its digits at b, the mirror reads them at 1/b.
+        mirror_reads_at_inverse gives the same for x > 0 without the shift: mirror(x) = b^(n-1) times
+        the digits of x read at u.
+    - source: "Mirror clocks: the first-layer shield"
+      lean: "MirrorClocks.clock_dvd_mirror_iff"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: When q divides b - 1 the mirror of x equals x mod q (mirror_clock_minus); when q
+        divides b + 1 the mirror equals (-1)^(n-1) x mod q (mirror_clock_plus). So on these clocks q
+        divides the mirror of x exactly when q divides x.
+    - source: "Mirror clocks: the shield of an offset"
+      lean: "MirrorClocks.offset_shield"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: Let q > 1 divide b - 1 or b + 1, p a prime above q, and c < p an offset that q
+        divides. Then q never divides the mirror of p - c.
+    - source: "Mirror clocks: opposite classes on the clock of 3"
+      lean: "MirrorClocks.opposite_classes_three"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: In any base where 3 divides b - 1 or b + 1 (base 10 included), for a prime p > 3
+        and offsets c1 = 1 and c2 = 2 mod 3 below p, the mirrors of p - c1 and p - c2 are never both
+        primes above 3. One of them is always a multiple of 3 (three_takes_one).
+    - source: "Mirror clocks: the two ends"
+      lean: "MirrorClocks.two_ends_clock"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: Write x = a + b y with a < b the bottom digit. The mirror of x is a b^m plus the
+        mirror of y, m the digit count of y (mirror_two_ends). So q divides the mirror of x exactly
+        when a w + mirror(y) = 0 mod q, with w = b^m mod q the weight of the top place.

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "step_law",
+    "hand_law",
+    "longhand_hand_off",
+    "longhand_next_prime",
+    "longhand_prime",
+    "midpoint_seats_next_prime",
+    "centre_fixes_half_gap",
+    "hop_and_hand_off",
+    "wall_law",
+    "walk_names_the_primes",
+    "walk_count",
+    "wall_law_thirty",
+    "wall_walk_thirty"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
