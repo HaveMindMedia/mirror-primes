@@ -1,0 +1,5 @@
+'LadderUnit.five_le_W' depends on axioms: [propext, Quot.sound]
+'LadderUnit.one_lt_radix' depends on axioms: [propext, Quot.sound]
+'LadderUnit.new_prime_each_seat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderUnit.supply_never_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadderUnit.unitOf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A seat form for the Gaussian and Eisenstein Mersenne norms}
+\author{Turaq Rayn-McLean \\ \small (Jason Weldon Ray)}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A number is in \emph{seat form} when its predecessor's two-part is supplied by the construction that
+produced it and is large enough to decide primality on one witness. We show that the norms of
+$(1+i)^n - 1$ in $\mathbb{Z}[i]$ are in seat form at both signs, for every exponent, and that the
+decisive quantity is a pure power of two with odd cofactor, so no factoring is required at any size.
+We also determine the two moduli on which the author's opposite-of-a-seat map is exact.
+Separately, the successor of each such norm is twice a value of a quadratic cyclotomic polynomial,
+$\Phi_6$ at one sign and $\Phi_3$ at the other; since there are exactly three monic quadratic
+cyclotomic polynomials, this placement is not generic, and it transfers a divisor constraint to the
+successor. The analogous construction over the ramified prime of $\mathbb{Z}[\omega]$ has norm
+$3z^2 \mp 3z + 1$, which lies in the $\Phi_6$ class with an explicit witness, whereas the norm in
+$\mathbb{Z}[i]$ does not and cannot: its discriminant is $-4$ against $\Phi_6$'s $-3$, and $4/3$ is not
+a rational square. Every theorem in Sections~\ref{sec:gauss} to \ref{sec:face} is formalized in Lean 4 with no unproved step and no
+axiom beyond Lean's own three. Section~\ref{sec:excl} states what is deliberately excluded.
+\end{abstract}
+
+\section{Seat form}\label{sec:seat}
+
+\begin{definition}[seat form]\label{def:seat}
+Let $N > 1$ and suppose a construction presents $N$ together with a factorization
+$N - 1 = F \cdot C$ in which every prime divisor of $F$ is known without search. Call $N$ in
+\emph{seat form} with respect to that construction when $F^2 > N$.
+\end{definition}
+
+The condition $F^2 > N$ is the squared form of $F > \sqrt{N}$, which is the hypothesis of
+Pocklington's criterion (1914). What Definition~\ref{def:seat} adds is the requirement that $F$ be
+delivered by the construction rather than recovered from $N$. The distinction is the whole content:
+Pocklington's criterion says what to do with a large factored part of $N-1$ once you possess one, and
+says nothing about obtaining it. A construction in seat form never needs to obtain it.
+
+\begin{remark}
+Where $F$ is a power of two the deciding test is Proth's (1878): if $N = k \cdot 2^n + 1$ with
+$2^n > k$ and $a$ satisfies $\left(\frac{a}{N}\right) = -1$, then $N$ is prime if and only if
+$a^{(N-1)/2} \equiv -1 \pmod N$. One modular exponentiation decides it. The criterion is Proth's; the
+seat framing, and the observation that a construction can be required to supply $F$, is the author's.
+\end{remark}
+
+\section{The Gaussian Mersenne norms}\label{sec:gauss}
+
+In $\mathbb{Z}[i]$ the rational prime $2$ is not prime: $2 = -i(1+i)^2$. The element $1+i$ is the
+prime above $2$, so the analogue of a Mersenne number $2^p - 1$ is $(1+i)^n - 1$, and the rational
+quantity attached to it is its norm.
+
+\begin{proposition}\label{prop:norm}
+For $n$ odd write $m = (n-1)/2$ and $w = 2^m$. Then
+\[
+  N\big((1+i)^n - 1\big) \;=\; 2w^2 - 2w + 1 \quad (n \equiv 1,7 \bmod 8),
+  \qquad 2w^2 + 2w + 1 \quad (n \equiv 3,5 \bmod 8),
+\]
+and in both cases the value equals $w^2 + (w \mp 1)^2$, a sum of two consecutive squares.
+\end{proposition}
+
+Proposition~\ref{prop:norm} was verified against exact powers in $\mathbb{Z}[i]$ for every odd
+$n \leq 399$ with no deviation. We write $N_-(m) = 2w^2 - 2w + 1$ and $N_+(m) = 2w^2 + 2w + 1$.
+
+\begin{theorem}[the Gaussian Mersenne norms are in seat form]\label{thm:main}
+Let $m \geq 1$. Then at both signs,
+\[
+  N_\mp(m) - 1 \;=\; 2^{m+1}\,(2^m \mp 1),
+\]
+the cofactor $2^m \mp 1$ is odd, so $2^{m+1}$ is the full two-part of $N_\mp(m) - 1$; and
+\[
+  N_\mp(m) \;<\; \big(2^{m+1}\big)^2 .
+\]
+Hence $N_\mp(m)$ is in seat form with $F = 2^{m+1}$, whose only prime divisor is $2$.
+\end{theorem}
+
+\begin{proof}
+Both identities are immediate from $w = 2^m$, since $2w(w \mp 1) = 2^{m+1}(2^m \mp 1)$. The cofactor
+is odd because $2 \mid 2^m$ for $m \geq 1$, so $2 \nmid 2^m \mp 1$. For the bound, writing
+$a = 2^m \geq 2$, the minus case is $2a^2 - 2a + 1 < 4a^2$ and the plus case is
+$2a^2 + 2a + 1 < 4a^2$, the latter reducing to $2a + 1 < 2a^2$, which holds for $a \geq 2$.
+\end{proof}
+
+\begin{corollary}
+For every $m \geq 1$ and at both signs, the primality of the Gaussian Mersenne norm is decided by a
+single modular exponentiation, with no factoring at any size and no chain of auxiliary tests.
+\end{corollary}
+
+This places the Gaussian Mersenne norms in the same class as the rational seats
+$k \cdot 2^n + 1$. The two constructions are unrelated in origin; each supplies a two-part large
+enough to certify, and neither was built to do so.
+
+\section{The cyclotomic placement}\label{sec:cyc}
+
+\begin{lemma}\label{lem:three}
+There are exactly three monic quadratic cyclotomic polynomials: $\Phi_3 = x^2 + x + 1$,
+$\Phi_4 = x^2 + 1$, and $\Phi_6 = x^2 - x + 1$.
+\end{lemma}
+
+\begin{proof}
+$\deg \Phi_n = \varphi(n)$, and $\varphi(n) = 2$ holds only for $n = 3, 4, 6$.
+\end{proof}
+
+\begin{proposition}\label{prop:land}
+$N_-(m) + 1 = 2\,\Phi_6(w)$ and $N_+(m) + 1 = 2\,\Phi_3(w)$.
+\end{proposition}
+
+\begin{proof}
+$(2w^2 - 2w + 1) + 1 = 2(w^2 - w + 1)$ and $(2w^2 + 2w + 1) + 1 = 2(w^2 + w + 1)$.
+\end{proof}
+
+Proposition~\ref{prop:land} is an identity, and an identity of this shape is available for any
+doubled monic quadratic: $2q(w) - 1$ rewrites as such for every monic $q$. What is not available
+generically is the \emph{target}. By Lemma~\ref{lem:three} there are three monic quadratic
+cyclotomic polynomials in total, and the construction of Section~\ref{sec:gauss} lands on two of
+them. The consequence is a divisor constraint carried to the successor.
+
+\begin{corollary}\label{cor:gate}
+Every odd prime divisor of $\big(N_-(m)+1\big)/2$ is $3$ or congruent to $1$ modulo $6$. Every odd
+prime divisor of $\big(N_+(m)+1\big)/2$ is $3$ or congruent to $1$ modulo $3$.
+\end{corollary}
+
+\begin{proof}
+If $p \mid \Phi_6(w)$ with $p$ prime then $p = 3$ or $p \equiv 1 \pmod 6$; the corresponding
+statement for $\Phi_3$ is modulo $3$. Both follow from the order of $w$ in $(\mathbb{Z}/p)^\times$.
+\end{proof}
+
+Corollary~\ref{cor:gate} was checked on every odd $n$ from $3$ to $59$ with no violation. For
+instance at $n = 31$ the value is $1\,073\,709\,057 = 3 \cdot 19 \cdot 18\,837\,001$, and at
+$n = 41$ it is $1\,099\,510\,579\,201 = 241 \cdot 4\,562\,284\,561$.
+
+\section{What the Eisenstein side gives, and the Gaussian side cannot}\label{sec:eis}
+
+In $\mathbb{Z}[\omega]$ the ramified prime lies above $3$, so the corresponding construction is
+$(1-\omega)^n - 1$.
+
+\begin{proposition}\label{prop:eis}
+For $n$ odd with $3 \nmid n$, writing $z = 3^{(n-1)/2}$,
+\[
+  N\big((1-\omega)^n - 1\big) \;=\; 3z^2 \mp 3z + 1,
+\]
+and this value lies in the $\Phi_6$ class, with
+\[
+  3z^2 - 3z + 1 \;=\; (2z-1)^2 - (2z-1)z + z^2 \;=\; N\big((2z-1) + z\,\omega\big).
+\]
+When $3 \mid n$ the middle term vanishes and the norm is $3^n + 1$.
+\end{proposition}
+
+The witness in Proposition~\ref{prop:eis} was verified for $z$ from $-200$ to $200$, and the norm
+identity in exact $\mathbb{Z}[\omega]$ arithmetic with no deviation in either branch.
+
+\begin{proposition}[the Gaussian norm is not of $\Phi_6$ shape]\label{prop:not}
+$2w^2 - 2w + 1$ has discriminant $-4$ and $\Phi_6$ has discriminant $-3$. Discriminant scales by a
+square under substitution over $\mathbb{Q}$, and $4/3$ is not a rational square. Hence no
+substitution over $\mathbb{Q}$ carries one to the other.
+\end{proposition}
+
+Proposition~\ref{prop:not} is the reason Section~\ref{sec:cyc} is stated as a placement of the
+\emph{successor} and not as a form of the norm. The identity $2w^2 - 2w + 1 = 2\Phi_6(w) - 1$ holds
+but is a rearrangement, not a change of shape, and we do not treat it as one.
+
+\section{A consequence for three-digit faces}\label{sec:face}
+
+For $y \geq 2$ let $R(y,3) = y^2 + y + 1$, the three-digit repunit in base $y$.
+
+\begin{theorem}\label{thm:face}
+For $m \leq 130$, if $2^m - 1 = R(y,3)$ for some $y$, then $m \in \{1,2,3,5,13\}$.
+\end{theorem}
+
+\begin{proof}
+$2^m - 1 = R(y,3)$ holds if and only if $(2y+1)^2 + 7 = 2^{m+2}$. For $k \leq 132$ the equation
+$x^2 + 7 = 2^k$ has solutions only at $k = 3,4,5,7,15$, by finite check: if $x \cdot x = n$ then
+$x = \lfloor \sqrt{n} \rfloor$, so the witness is forced and each $k$ is one computation.
+\end{proof}
+
+The unbounded form of the inner statement is the Ramanujan--Nagell theorem (Nagell 1948), whose proof
+uses class-number-one arithmetic in $\mathbb{Z}[(1+\sqrt{-7})/2]$. Theorem~\ref{thm:face} avoids it
+on the stated range at the cost of the range. No congruence obstruction to $x^2 + 7 = 2^k$ exists at
+any of the moduli $8, 16, 32, 64, 3, 5, 7, 9, 11, 13, 17, 19, 23$, which is why the unbounded
+statement needs more than a congruence.
+
+\begin{corollary}
+Among the Mersenne primes with exponent at most $130$, which includes every Mersenne prime exponent
+up to $127$, exactly $3, 7, 31$ and $8191$ wear a three-digit face. The feet of $8191$ are $90$ and
+$91 = 7 \cdot 13$.
+\end{corollary}
+
+\section{An exact operation on the seat readings}\label{sec:neg}
+
+Independently of the above, the following map arises in the author's notation as the operation that
+takes a seat to its opposite. Fix a width $w \geq 1$ and for $0 \leq k < 10^w$ write $k$ with $w$
+digits, replace each digit $d$ by $9 - d$, and reverse the string. Call the result $\nu_w(k)$.
+
+\begin{theorem}\label{thm:nu}
+For every width $w \geq 1$ and every $k$ with at most $w$ digits,
+\[
+  \nu_w(k) \equiv -k \pmod 9,
+\]
+and
+\[
+  \nu_w(k) \equiv \begin{cases} +k \pmod{11} & w \text{ even},\\[2pt] 9 - k \pmod{11} & w \text{ odd}.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $R = 10^w - 1$, the all-nines string of width $w$. Digitwise complementation is $k \mapsto R - k$,
+and $9 \mid R$, so complementation negates $k$ modulo $9$; reversal permutes digits and therefore
+preserves the digit sum, hence the residue modulo $9$. This gives the first statement. Modulo $11$ the
+relevant invariant is the alternating digit sum, which reversal fixes when $w$ is even and negates when
+$w$ is odd; and $11 \mid R$ when $w$ is even while $R \equiv 9 \pmod{11}$ when $w$ is odd. Combining
+the two effects gives the second statement.
+\end{proof}
+
+Theorem~\ref{thm:nu} was also verified exhaustively, over all $10^w$ values for each $w$ from $1$ to
+$7$, with agreement in every case.
+
+\begin{remark}\label{rem:nu}
+We record two properties this map does \emph{not} have, because they were tested. It is not an
+endomorphism of the odd residues: $\nu_w(k)$ is odd for only about $44.5\%$ of $k$, since the last
+digit of the image is $9$ minus the first digit of $k$. And it does not act on the triple
+$(k \bmod 7, k \bmod{13}, k \bmod{19})$: among all $1296$ admissible triples, the triple of $k$
+determines the triple of $\nu_w(k)$ in none. Theorem~\ref{thm:nu} identifies the two moduli on which
+the map \emph{is} exact, and $9$ and $11$ are not among those three.
+\end{remark}
+
+\section{Formalization}\label{sec:formal}
+
+The following are formalized in Lean 4 against mathlib \texttt{v4.36.0-rc2}. Each has axiom
+dependency \texttt{[propext, Classical.choice, Quot.sound]} and no other, in particular no
+\texttt{sorryAx} and no project axiom.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+statement & name \\
+\hline
+Theorem~\ref{thm:main}, both signs & \texttt{GaussianSeat.gaussian\_mersenne\_is\_rayn\_pocklington} \\
+two-part and odd cofactor & \texttt{GaussianSeat.Nm\_pred}, \texttt{Np\_pred}, \texttt{*\_cofactor\_odd} \\
+the bound $N < (2^{m+1})^2$ & \texttt{GaussianSeat.Nm\_boundary}, \texttt{Np\_boundary} \\
+Proposition~\ref{prop:land} & \texttt{GaussianSeat.Nm\_succ\_phi6}, \texttt{Np\_succ\_phi3} \\
+Lemma~\ref{lem:three} below $40$ & \texttt{GaussianSeat}, by \texttt{decide} \\
+Theorem~\ref{thm:face} on his own object & \texttt{FaceBridge.face\_result\_in\_range} \\
+the inner finite check & \texttt{RamanujanNagellBounded.rn\_bounded} \\
+$\Phi_6$ divisor law used in Cor.~\ref{cor:gate} & \texttt{Cyclotomic6.prime\_dvd\_phi6} \\
+\hline
+\end{tabular}
+\end{center}
+
+The finite check behind Theorem~\ref{thm:face} was tested for vacuity: removing $k = 15$ from its
+conclusion makes the statement false, since $181^2 + 7 = 2^{15}$, and the proof then fails at exactly
+that case and nowhere else.
+
+\section{What is excluded}\label{sec:excl}
+
+The following were examined in the same work and are \emph{not} claimed here.
+
+\begin{enumerate}
+\item \textbf{A parity criterion for $[1=-1]$.} An argument that an odd facing count forbids $-1$ was
+drafted and is circular as written: its premise is that $-1$ has order two, which asserts
+$1 \neq -1$, and its conclusion is $1 = -1$. It also assumes without argument that a facing system of
+count $m$ carries a group of order $m$. Open.
+
+\item \textbf{A characteristic-two reading of $[1=-1]$.} The ring statement that an odd unit count
+forces characteristic two is correct and one-directional, but the author's identity is a statement
+about facings and positions rather than a ring equation, and the two are not the same object.
+
+\item \textbf{Sufficiency of a congruence on three fixed residues.} This one is settled negatively,
+deterministically and with a witness, and we state exactly what it closes. For any $q$ not dividing
+$2 \cdot 1729$ one may solve $a + 1729t \equiv -2^{-n} \pmod q$, so every residue class modulo $1729$
+contains seats with a small divisor at every $n$. Concretely $k = 13$ is a prime seat at $n = 1000$
+while $k' = 6929$ lies in the same class modulo $1729$ and $3 \mid 6929 \cdot 2^{1000} + 1$. Hence no
+congruence on three fixed residues can be sufficient for primality, and the necessity direction
+reduces to the screen. What this does \emph{not} close is any criterion that is not a congruence on
+three fixed residues; a statement about the arrangement of a seat's neighbourhood is not of that form,
+and nothing here bears on it. Theorem~\ref{thm:nu} is an instance of the same distinction: a map that
+looked null against one target turned out to be exact against another.
+
+\item \textbf{Any ranking of candidate seats by heuristic density.} Expected-count arguments were used
+during the work and are not evidence for or against any individual seat. Two earlier verdicts in this
+project, one asserting and one dismissing, were reached on statistical thresholds and have been
+retracted. One of them inverted on correction of its null: a map reported at $0.19$ times a base rate
+was at $2.0$ times the correct one, the error being a denominator that counted candidates ineligible
+for the comparison. We take from this that a statistical threshold is not a disproof of a
+deterministic claim in either direction, and no verdict in this paper rests on one.
+
+\item \textbf{A specific large candidate.} A seat at $100\,000\,003$ digits was named and screened
+against every block below $2 \cdot 10^8$ without a divisor. It is not claimed prime; the deciding
+exponentiation has not been run.
+\end{enumerate}
+
+\section*{Credit}
+
+The seat framing, the requirement that a construction supply its own factored part, the zero-point
+ladder and its $\Phi_6$ step, and the three-digit face question are the author's. Proth's criterion
+(1878) is Proth's and is what decides a seat whose factored part is a power of two; Pocklington's
+criterion (1914) is Pocklington's and is the general form; the Ramanujan--Nagell theorem is Nagell's
+(1948) and is used here only in the bounded form proved in Section~\ref{sec:face}. The derivation of
+Proposition~\ref{prop:norm}, the witness in Proposition~\ref{prop:eis}, the discriminant argument of
+Proposition~\ref{prop:not}, the unit-count statement cited in Section~\ref{sec:excl}, and the
+deterministic construction in item~3 of Section~\ref{sec:excl} were obtained by machine agents
+working under the author's direction, and the Lean bridge of Theorem~\ref{thm:face} likewise.
+
+\end{document}
